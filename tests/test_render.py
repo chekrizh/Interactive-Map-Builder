@@ -18,8 +18,8 @@ import render  # noqa: E402
 
 EXAMPLES = {p.stem: render.complete(json.loads(p.read_text(encoding='utf-8'))) for p in sorted((SKILL / 'examples').glob('*.json'))}
 EXAMPLE = EXAMPLES['fastapi-service']  # the smallest map; broken variants start from it
-# The automatic layout must place these maps cleanly on its own. The five larger real-project maps
-# (rivet, miniflux, umami, nanoGPT, lobsters) ship with zone boxes tuned by hand: without them the
+# The automatic layout must place these maps cleanly on its own. The four larger real-project maps
+# (rivet, umami, nanoGPT, lobsters) ship with zone boxes tuned by hand: without them the
 # automatic layout still leaves a few label clashes on such dense maps, a known limit.
 AUTO_LAID = ('fastapi-service', 'healthchecks-cron-monitor', 'kutt-url-shortener', 'privatebin-pastebin')
 NODE = shutil.which('node')

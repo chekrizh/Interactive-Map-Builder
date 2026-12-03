@@ -2,3 +2,4 @@ node_modules/
 app/dist-template/
 .DS_Store
 __pycache__/
+plugins/interactive-map/evals/results/

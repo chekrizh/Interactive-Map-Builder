@@ -1,0 +1,10 @@
+schema_version: "1.1"
+name: maps-repo-with-extra-check
+description: A full map of a real repository with the extra check on.
+expected_outcome: |
+  The repository skill runs, the map renders against the checkout, the extra check
+  lists the claims and writes a log with a summary, no claim found wrong is left on
+  the map, and the map shows the parts a reader needs (the background task queue
+  and the outside archiving services).
+context:
+  scaffold_script: checkout.sh

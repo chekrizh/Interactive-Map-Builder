@@ -22,7 +22,7 @@ plugins/interactive-map/
     examples/                       kutt-url-shortener.json (the main example, hand layout),
                                     privatebin-pastebin.json (automatic layout),
                                     healthchecks-cron-monitor.json (automatic, steered by layout.grid),
-                                    five more real-project maps (rivet, miniflux, umami, nanogpt, lobsters),
+                                    four more real-project maps (rivet, umami, nanogpt, lobsters),
                                     fastapi-service.json (the smallest complete map; the dev map);
                                     README.md credits each project and its mapped commit
     scripts/render.py               map JSON -> HTML; fills defaults and names from the library
@@ -40,6 +40,7 @@ plugins/interactive-map/
 app/                                viewer source (Vite): dev server + template build
   src/app.d.ts                      the map format as TypeScript types
   src/runtime/engine.js             wires the viewer modules; each module gets explicit inputs
+plugins/interactive-map/evals/      claude plugin eval cases: does a skill change still produce a correct map
 tests/test_render.py                render.py checks, incl. agreement with the page's own validator
 tests/browser_probe.js              opens a map full of hostile text and reports anything that ran
 tests/viewer_snapshots.js           screenshots and state after every action, to compare before/after

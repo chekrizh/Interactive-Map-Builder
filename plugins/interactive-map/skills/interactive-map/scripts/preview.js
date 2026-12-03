@@ -9,12 +9,21 @@ const fs = require('fs');
 (async () => {
   const [page_, outDir, theme = 'light'] = process.argv.slice(2);
   fs.mkdirSync(outDir, { recursive: true });
-  const browser = await chromium.launch();
+  const browser = await chromium.launch().catch(e => {
+    console.error('Playwright cannot start Chromium (' + e.message.split('\n')[0] + ')');
+    process.exit(3);  // Playwright is there but its browser is not
+  });
   const page = await browser.newPage({ viewport: { width: 1600, height: 1000 }, reducedMotion: 'reduce' });
   const errors = [];
   page.on('pageerror', e => errors.push(e.message));
   await page.goto('file://' + path.resolve(page_) + '#theme=' + theme);
-  await page.waitForFunction(() => window.mapViewer, null, { timeout: 15000 });
+  const started = await page.waitForFunction(() => window.mapViewer, null, { timeout: 15000 }).then(() => true, () => false);
+  if (!started) {  // the page threw before the viewer started; report what it threw
+    if (!errors.length) errors.push('the viewer did not start within 15 s');
+    await browser.close();
+    console.log(JSON.stringify({ shots: [], errors }));
+    return;
+  }
   await page.waitForTimeout(600);
   const shots = [];
   const shoot = async name => {

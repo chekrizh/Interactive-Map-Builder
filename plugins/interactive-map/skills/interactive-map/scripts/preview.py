@@ -6,8 +6,10 @@ usage: python3 preview.py MAP.html [OUT_DIR] [--theme light|dark]
 Takes the overview, the full map and every flow at its end, saves them as PNG files in
 OUT_DIR (default: a folder next to the page named <page>-preview) and prints their paths.
 Needs Playwright with Chromium, from Python (`import playwright`) or Node (`require('playwright')`);
-it installs nothing. Without either it says so and exits with status 3: rely on render.py's
-layout check alone and tell the user the map was not checked by eye.
+it installs nothing. Without either, or when Playwright cannot start Chromium, it says so and
+exits with status 3: rely on render.py's layout check alone and tell the user the map was not
+checked by eye. Errors the page itself throws, even before the viewer starts, are printed as
+`page error:` lines and give status 1.
 """
 import argparse
 import json
@@ -39,6 +41,9 @@ def node_playwright():
 def with_node(env, page, out, theme):
     run = subprocess.run(['node', str(HERE / 'preview.js'), str(page), str(out), theme],
                          env=env, capture_output=True, text=True, timeout=600)
+    if run.returncode == 3:
+        print(f'{run.stderr.strip()}; the map was not checked by eye', file=sys.stderr)
+        sys.exit(3)
     if run.returncode:
         sys.exit(f'preview failed: {run.stderr.strip()}')
     return json.loads(run.stdout.strip().splitlines()[-1])
@@ -46,15 +51,24 @@ def with_node(env, page, out, theme):
 
 def with_python(page, out, theme):
     """The same steps as preview.js, through Python's Playwright."""
-    from playwright.sync_api import sync_playwright
+    from playwright.sync_api import TimeoutError as PlaywrightTimeout, sync_playwright
     out.mkdir(parents=True, exist_ok=True)
     shots, errors = [], []
     with sync_playwright() as p:
-        browser = p.chromium.launch()
+        try:
+            browser = p.chromium.launch()
+        except Exception as e:  # Playwright is there but its browser is not
+            print(f'Playwright cannot start Chromium ({str(e).splitlines()[0]}); the map was not checked by eye',
+                  file=sys.stderr)
+            sys.exit(3)
         tab = browser.new_page(viewport={'width': 1600, 'height': 1000}, reduced_motion='reduce')
         tab.on('pageerror', lambda e: errors.append(str(e)))
         tab.goto(page.as_uri() + '#theme=' + theme)
-        tab.wait_for_function('() => window.mapViewer', timeout=15000)
+        try:
+            tab.wait_for_function('() => window.mapViewer', timeout=15000)
+        except PlaywrightTimeout:  # the page threw before the viewer started; report what it threw
+            browser.close()
+            return {'shots': [], 'errors': errors or ['the viewer did not start within 15 s']}
         tab.wait_for_timeout(600)
 
         def shoot(name):
@@ -98,7 +112,8 @@ def main(argv):
         result = with_node(env, page, out, args.theme)
     for error in result['errors']:
         print(f'page error: {error}', file=sys.stderr)
-    print('\n'.join(str(pathlib.Path(s).resolve()) for s in result['shots']))
+    if result['shots']:
+        print('\n'.join(str(pathlib.Path(s).resolve()) for s in result['shots']))
     if result['errors']:
         sys.exit(1)
 
