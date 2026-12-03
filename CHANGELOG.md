@@ -2,7 +2,6 @@
 
 Versions follow `plugins/interactive-map/.claude-plugin/plugin.json`. Each version change publishes a [GitHub release](https://github.com/chekrizh/Interactive-Map-Builder/releases) with the skill zips.
 
-<<<<<<< HEAD
 ## 0.7.9 — 2026-12-03
 
 - The format skill lists the page descriptions in `page.slots` (and ids, logo names, overview-edge labels, the project-structure title and heading) as plain-text labels, as `render.py` already treats them, and says which node fields are required (`id`, `group`, `cat`, `icon`, `step`). It names which examples are laid out by hand (Kutt, FastAPI) and how the others are placed.
@@ -13,8 +12,6 @@ Versions follow `plugins/interactive-map/.claude-plugin/plugin.json`. Each versi
 - The Miniflux example corrects four claims that a fresh check against the code found wrong: duplicate and category checks run before parsing, the Google Reader handler (not the database) builds the items, POST requests carry the token in the form field `T`, and an unreadable feed body is not saved on the feed.
 - Plugin eval cases in `plugins/interactive-map/evals/` for `claude plugin eval`: a full map with the extra check, a quick map without it, and a short question that must not start a map.
 
-=======
->>>>>>> c1507aa5d31699c6950ee5291fb155682a436a1f
 ## 0.7.8 — 2026-12-03
 
 - The repository skill names where to find the `interactive-map` skill (`../interactive-map/`, next to it) instead of assuming the agent knows.
