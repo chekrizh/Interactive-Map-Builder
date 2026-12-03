@@ -1,6 +1,7 @@
 ---
 name: interactive-map
 description: Builds an interactive system map (components, connections, animated flows, build order and a guided tour) and delivers it as a single self-contained HTML file that opens offline from file://, with no server. Use when the user asks to map, diagram or explain how a system or a repository works as an interactive map. For a repository, the interactive-map-repo skill decides what goes on the map.
+compatibility: Python 3 (standard library). The optional screenshot check needs Playwright with Chromium, from Python or Node.
 ---
 
 # Interactive Map
