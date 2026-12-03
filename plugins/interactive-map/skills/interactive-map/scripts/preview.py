@@ -8,7 +8,8 @@ OUT_DIR (default: a folder next to the page named <page>-preview) and prints the
 Needs Playwright with Chromium, from Python (`import playwright`) or Node (`require('playwright')`);
 it installs nothing. Without either, or when Playwright cannot start Chromium, it says so and
 exits with status 3: rely on render.py's layout check alone and tell the user the map was not
-checked by eye. Errors the page itself throws are printed and give status 1.
+checked by eye. Errors the page itself throws, even before the viewer starts, are printed as
+`page error:` lines and give status 1.
 """
 import argparse
 import json
@@ -50,7 +51,7 @@ def with_node(env, page, out, theme):
 
 def with_python(page, out, theme):
     """The same steps as preview.js, through Python's Playwright."""
-    from playwright.sync_api import sync_playwright
+    from playwright.sync_api import TimeoutError as PlaywrightTimeout, sync_playwright
     out.mkdir(parents=True, exist_ok=True)
     shots, errors = [], []
     with sync_playwright() as p:
@@ -63,7 +64,11 @@ def with_python(page, out, theme):
         tab = browser.new_page(viewport={'width': 1600, 'height': 1000}, reduced_motion='reduce')
         tab.on('pageerror', lambda e: errors.append(str(e)))
         tab.goto(page.as_uri() + '#theme=' + theme)
-        tab.wait_for_function('() => window.mapViewer', timeout=15000)
+        try:
+            tab.wait_for_function('() => window.mapViewer', timeout=15000)
+        except PlaywrightTimeout:  # the page threw before the viewer started; report what it threw
+            browser.close()
+            return {'shots': [], 'errors': errors or ['the viewer did not start within 15 s']}
         tab.wait_for_timeout(600)
 
         def shoot(name):
@@ -107,7 +112,8 @@ def main(argv):
         result = with_node(env, page, out, args.theme)
     for error in result['errors']:
         print(f'page error: {error}', file=sys.stderr)
-    print('\n'.join(str(pathlib.Path(s).resolve()) for s in result['shots']))
+    if result['shots']:
+        print('\n'.join(str(pathlib.Path(s).resolve()) for s in result['shots']))
     if result['errors']:
         sys.exit(1)
 

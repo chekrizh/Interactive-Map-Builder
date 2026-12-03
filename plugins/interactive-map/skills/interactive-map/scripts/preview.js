@@ -17,7 +17,13 @@ const fs = require('fs');
   const errors = [];
   page.on('pageerror', e => errors.push(e.message));
   await page.goto('file://' + path.resolve(page_) + '#theme=' + theme);
-  await page.waitForFunction(() => window.mapViewer, null, { timeout: 15000 });
+  const started = await page.waitForFunction(() => window.mapViewer, null, { timeout: 15000 }).then(() => true, () => false);
+  if (!started) {  // the page threw before the viewer started; report what it threw
+    if (!errors.length) errors.push('the viewer did not start within 15 s');
+    await browser.close();
+    console.log(JSON.stringify({ shots: [], errors }));
+    return;
+  }
   await page.waitForTimeout(600);
   const shots = [];
   const shoot = async name => {

@@ -19,6 +19,6 @@ How each map is laid out:
 - `privatebin-pastebin.json`: no `layout` at all; every position comes from the automatic layout. `tools/examples/build_privatebin.py` generates it.
 - `healthchecks-cron-monitor.json`: automatic, steered by `layout.grid`.
 - `rivet-database-extractor.json`, `miniflux-feed-reader.json`, `umami-web-analytics.json`, `nanogpt-gpt-trainer.json`, `lobsters-link-aggregator.json`: automatic, steered by `layout.grid`, with zone boxes sized by hand (`layout.zones`). These five were built with the extra check of the `interactive-map-repo` skill on.
-- `fastapi-service.json`: a made-up service, the smallest complete map.
+- `fastapi-service.json`: a made-up service, the smallest complete map, laid out by hand (every card in `layout.nodes`, every edge path in `layout.edges`).
 
 Each real-project map also names its authors and licence, with links, in the first panel of the rendered page.
