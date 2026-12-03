@@ -2,6 +2,12 @@
 
 Versions follow `plugins/interactive-map/.claude-plugin/plugin.json`. Each version change publishes a [GitHub release](https://github.com/chekrizh/Interactive-Map-Builder/releases) with the skill zips.
 
+## 0.7.8 — 2026-12-03
+
+- The repository skill names where to find the `interactive-map` skill (`../interactive-map/`, next to it) instead of assuming the agent knows.
+- The extra check moved out of the repository skill's SKILL.md into `references/extra-check.md`, and `verify.md` into `references/`. SKILL.md keeps step 5 as a short pointer, so the steps are only read when the check is on.
+- Both skills declare `compatibility` in their frontmatter: Python 3, and Playwright with Chromium for the optional screenshot check.
+
 ## 0.7.7 — 2026-11-13
 
 - Extra check: when round 3 changes claims, those claims go to one more fresh checker as a closing check. A claim it does not confirm is removed or said as an assumption, not fixed again. Before, a fix made in the last round reached the reader unchecked.

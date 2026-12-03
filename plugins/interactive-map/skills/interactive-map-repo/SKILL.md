@@ -1,11 +1,12 @@
 ---
 name: interactive-map-repo
 description: Explains how a code repository works as an interactive C4-style map (system context, then containers and their key components, with animated request and data flows). Use when the user asks to map, explain or onboard onto a repository, a service or a codebase. Builds on the interactive-map skill for rendering.
+compatibility: Needs the interactive-map skill installed alongside, Python 3 and a local checkout of the repository.
 ---
 
 # Interactive map of a repository
 
-You read a repository, model it in C4 terms and hand the result to the `interactive-map` skill, which renders the map. This skill decides what goes on the map; `interactive-map` decides how to write and render the JSON. Read its SKILL.md before writing the map definition.
+You read a repository, model it in C4 terms and hand the result to the `interactive-map` skill, which renders the map. This skill decides what goes on the map; `interactive-map` decides how to write and render the JSON. Read its SKILL.md before writing the map definition. It is usually installed next to this skill, at `../interactive-map/SKILL.md`; if it is not there, find where the `interactive-map` skill is installed. This folder is called `<interactive-map>` below.
 
 The reader is someone who must understand a codebase fast: a lead reviewing a team's project, a new engineer, a lecturer. Every element on the map must be traceable to files in the repository. When you infer something you could not see in the code, say so in the panel text.
 
@@ -64,18 +65,6 @@ Then follow the `interactive-map` skill to write the JSON, render it and check t
 
 ## 5. The extra check
 
-Only when the user turned it on in step 0, or asks for it after delivery; otherwise deliver the map.
-
-A map that reads well but says something the code does not do is worse than no map. Run the check last, after the layout check, so the text it confirms is the text the reader gets. Check every claim against the repository, in at most three rounds. Keep the map JSON in a file (render from the file, not from `-`), and the log next to it, named after it: `kutt.json` gets `kutt.check.md`.
-
-1. **List the claims.** `python3 <interactive-map>/scripts/claims.py map.json > claims.txt` writes one line per claim (component, connection, flow step, code step, table, close-up caption, repository path) with a stable id. The tour, the build order, the overview cards and the start panels are not listed because they retell these claims: once the claims are confirmed, read that text against them and fix anything they do not back.
-2. **Have them checked by a fresh reader.** If you can start a subagent, give it `verify.md` from this folder, the checkout path, the map path, `claims.txt` and where to write its verdicts. With many claims (over about 100), split them by kind across a few checkers, each with its own verdict file, and ask only one of them for the missing-parts section. A separate agent you start another way, such as a headless command-line run in the checkout, counts as a fresh reader too. It has not seen your reasoning, so it reads the code again instead of remembering what you meant. If you cannot start one, do it yourself by the same instructions: open the code for each claim, and confirm nothing from memory. Find each quote in the checkout with a search (`grep -n`) and take its `path:line` from the result, not from what you remember. Then say in the log and to the user that you checked your own map, which is less independent than a fresh reader. Every claim comes back `confirmed` (with a quote from the code), `wrong` or `not_found`, plus a list of what the map is missing.
-3. **Stop if it is clean**: every claim confirmed with no note left to act on, and nothing important missing.
-4. **Otherwise reflect, then fix.** In `<map>.check.md`, under `## Round N`, write for each wrong or unconfirmed claim, and each gap you accept: what the map said, what the code says, and why you got it wrong (trusted the README, guessed from a name, read the wrong function, skipped a file). Read the earlier rounds first so you do not repeat a mistake. A claim confirmed with a `note` is loosely right, and the note never reaches the reader: tighten the wording, or say in the log why it can stay. Then fix the map: correct what is wrong, add what is missing, and render again with `--repo-dir`. If the layout report shows a new problem, fix it, and run `preview.py` again if cards moved or flows changed; a layout fix that rewords a claim (a shorter label, a dropped path) counts as a change to recheck.
-5. **Recheck only what changed.** Run `claims.py map.json --changed <copy of the map JSON from before the fixes>` (keep one before you start fixing) to list the claims that are new or reworded (or `--only <ids>` to pick them by hand) and send them to a fresh checker (or check them yourself, as in step 2). Go back to step 3. Stop after round 3.
-6. **Close the last round.** If round 3 changed claims, list them with `--changed` as in step 5 and send only those to one more fresh checker (or check them yourself, as in step 2). This is a closing check, not a new round: a claim it does not confirm is removed or said as an assumption, not fixed again. Log it under `## Closing check`.
-7. **What is still not confirmed** after the closing check is removed or said as an assumption in the panel text ("Probably ...", "Not visible in the code: ..."). Never leave a claim the checker found wrong.
-
-Start `<map>.check.md` with a summary: how many claims were checked, how many were fixed, how many are marked as assumptions, and how many rounds it took.
+Only when the user turned it on in step 0, or asks for it after delivery; otherwise go straight to delivery below. Read `references/extra-check.md` in this folder and follow it: a fresh reader checks every claim on the map against the code, and you fix what it finds, in at most three rounds. Its checker gets `references/verify.md`.
 
 Then deliver the map as the `interactive-map` skill says. When you deliver, say in one line whether the extra check ran. If it ran, give the summary in one or two sentences. If it did not, offer to run it now on the finished map: it checks the map against the code and fixes what it finds.

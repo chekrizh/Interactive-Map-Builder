@@ -35,7 +35,8 @@ plugins/interactive-map/
     scripts/preview.py, preview.js  screenshots of a rendered map (overview, full map, each flow)
     scripts/claims.py               lists a map's checkable statements with stable ids (the extra check)
   skills/interactive-map-repo/      repo mode: how to read a repository and model it in C4 terms;
-                                    verify.md tells the extra check's reviewer what counts as confirmed
+                                    references/extra-check.md: the extra check (step 5);
+                                    references/verify.md tells its reviewer what counts as confirmed
 app/                                viewer source (Vite): dev server + template build
   src/app.d.ts                      the map format as TypeScript types
   src/runtime/engine.js             wires the viewer modules; each module gets explicit inputs

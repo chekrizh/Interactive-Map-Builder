@@ -1,6 +1,6 @@
 # The extra check: does it pay off?
 
-The extra check (section 5 of [`interactive-map-repo/SKILL.md`](../plugins/interactive-map/skills/interactive-map-repo/SKILL.md)) re-reads the code behind every statement on a drafted map and fixes what does not hold, in up to three rounds. This note measures how much more accurate it makes a map and what it costs. Measured in November 2026.
+The extra check ([`interactive-map-repo/references/extra-check.md`](../plugins/interactive-map/skills/interactive-map-repo/references/extra-check.md), step 5 of the repository skill) re-reads the code behind every statement on a drafted map and fixes what does not hold, in up to three rounds. This note measures how much more accurate it makes a map and what it costs. Measured in November 2026.
 
 ## Method
 
