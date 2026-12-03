@@ -754,7 +754,7 @@
     },
     {
      "e": "rf_pa",
-     "t": "The feed is parsed; a duplicate feed URL or a category that is not the user's stops here with a translated error."
+     "t": "The feed is parsed, but only after two checks: the category must be the user's and the feed URL must not be subscribed already. Each failure stops with a translated error before parsing; a parse failure is a third one."
     },
     {
      "e": "rf_pr",
@@ -830,7 +830,7 @@
     },
     {
      "e": "ro_co",
-     "t": "Later calls under <code>/reader/api/0/</code> carry <code>Authorization: GoogleLogin auth=…</code>; the middleware maps it back to the user."
+     "t": "Later calls under <code>/reader/api/0/</code> carry the token: GET requests in <code>Authorization: GoogleLogin auth=…</code>, POST requests in the form field <code>T</code>; the middleware maps it back to the user."
     },
     {
      "e": "co_st",
@@ -838,7 +838,12 @@
     },
     {
      "e": "st_db",
-     "t": "Entries come back as Google Reader items with their own ID format."
+     "t": "The query runs in PostgreSQL and plain entry rows come back."
+    },
+    {
+     "e": "co_st",
+     "rev": true,
+     "t": "The Google Reader handler turns each entry into an item, with IDs in the long <code>tag:google.com,2005:reader/item/…</code> form that the apps expect."
     },
     {
      "e": "co_st",
@@ -1121,7 +1126,7 @@
    "kind": "steps",
    "title": "Inside the feed handler: RefreshFeed",
    "sub": "What <code>RefreshFeed</code> does for one feed, in order. The worker pool, the web UI and the REST API all call it.",
-   "cap": "The next check is scheduled before the fetch, and every error path saves the feed with a translated error message, so a broken feed shows its problem in the UI and still waits its turn.",
+   "cap": "The next check is scheduled before the fetch, and fetch, parse and store errors save the feed with a translated error message, so a broken feed shows its problem in the UI and still waits its turn. The exception: a body that cannot be read (for example one larger than <code>HTTP_CLIENT_MAX_BODY_SIZE</code>) returns its error without saving the feed.",
    "steps": [
     {
      "t": "Load the feed",
