@@ -2,6 +2,13 @@
 
 Versions follow `plugins/interactive-map/.claude-plugin/plugin.json`. Each version change publishes a [GitHub release](https://github.com/chekrizh/Interactive-Map-Builder/releases) with the skill zips.
 
+## 0.7.9 — 2026-12-03
+
+- The format skill lists the page descriptions in `page.slots` (and ids, logo names, overview-edge labels, the project-structure title and heading) as plain-text labels, as `render.py` already treats them, and says which node fields are required (`id`, `group`, `cat`, `icon`, `step`). It no longer says every example is laid out by hand.
+- `preview.py` exits with status 3, and says why, when Playwright is installed but cannot start Chromium. Before, it stopped with a traceback and status 1, although the skill told the agent to expect 3.
+- The checker instructions (`verify.md`) say how to check a close-up's subtitle and caption, which `claims.py` already lists as claims.
+- Plugin eval cases in `plugins/interactive-map/evals/` for `claude plugin eval`: a full map with the extra check, a quick map without it, and a short question that must not start a map.
+
 ## 0.7.8 — 2026-12-03
 
 - The repository skill names where to find the `interactive-map` skill (`../interactive-map/`, next to it) instead of assuming the agent knows.

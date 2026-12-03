@@ -9,7 +9,10 @@ const fs = require('fs');
 (async () => {
   const [page_, outDir, theme = 'light'] = process.argv.slice(2);
   fs.mkdirSync(outDir, { recursive: true });
-  const browser = await chromium.launch();
+  const browser = await chromium.launch().catch(e => {
+    console.error('Playwright cannot start Chromium (' + e.message.split('\n')[0] + ')');
+    process.exit(3);  // Playwright is there but its browser is not
+  });
   const page = await browser.newPage({ viewport: { width: 1600, height: 1000 }, reducedMotion: 'reduce' });
   const errors = [];
   page.on('pageerror', e => errors.push(e.message));

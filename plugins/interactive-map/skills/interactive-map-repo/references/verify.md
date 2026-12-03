@@ -23,6 +23,7 @@ How to read each kind:
 - **flow step**: this hop happens in this flow, after the previous step and before the next. Check the order, not just that both ends exist.
 - **code step / code exit**: the referenced lines do what the step says, and the exit happens under that condition.
 - **data**: the table or key exists with those fields and types, lifetime and references.
+- **caption**: what a close-up's subtitle and caption say is what the code it points to does.
 - **repository path**: the path holds what the line says and belongs to the components it is tied to (their code lives there, or the files feed them).
 
 Be strict about details a reader would remember: numbers (TTLs, limits, counts of workers), names of libraries and services, HTTP methods and routes, and which component owns a piece of logic.

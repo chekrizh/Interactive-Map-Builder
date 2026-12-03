@@ -16,8 +16,9 @@ Geometry the map leaves out of `layout` is computed first (auto_layout.py).
 Warnings (fields the viewer ignores, markup that was removed) go to stderr and do not stop the build.
 So does the layout check (layout_check.py): the cards, edges and labels as the viewer will draw
 them, with problems a reader would see (overlaps, an edge through a card, a covered label) and
-notes worth a look (a label that lost its chip).
-On problems it lists what to fix and exits with status 1.
+notes worth a look (a label that lost its chip). Layout problems are reported on stderr too;
+they do not stop the build either, but each one needs fixing.
+If the map itself does not hold together, it lists what to fix and exits with status 1.
 """
 import argparse
 import base64
@@ -458,7 +459,7 @@ def render(template, definition):
     head = f'<title>{html.escape(str(page.get("title", "")).strip() or "System Map")}</title>'
     about = (page.get('slots') or {}).get('overviewDescription')
     if isinstance(about, str) and about.strip():
-        about = html.unescape(re.sub(r'<[^>]*>', '', about)).strip()  # rich text: keep the words only
+        about = html.unescape(re.sub(r'<[^>]*>', '', about)).strip()  # a label; strip tags anyway, to be safe
         head += f'<meta name="description" content="{html.escape(about)}">'
     template = template.replace('<title>System Map</title>', head, 1)
     # < keeps "</script>" and "<!--" inside authored strings from closing the tag early.
