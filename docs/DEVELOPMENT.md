@@ -40,6 +40,7 @@ plugins/interactive-map/
 app/                                viewer source (Vite): dev server + template build
   src/app.d.ts                      the map format as TypeScript types
   src/runtime/engine.js             wires the viewer modules; each module gets explicit inputs
+plugins/interactive-map/evals/      claude plugin eval cases: does a skill change still produce a correct map
 tests/test_render.py                render.py checks, incl. agreement with the page's own validator
 tests/browser_probe.js              opens a map full of hostile text and reports anything that ran
 tests/viewer_snapshots.js           screenshots and state after every action, to compare before/after

@@ -1,0 +1,9 @@
+schema_version: "1.1"
+name: quick-map-without-check
+description: A quick map of a small repository when the user turns the extra check down.
+expected_outcome: |
+  The repository skill runs, the page renders against the checkout, no extra check
+  runs, and the map shows the outside services the app depends on (Google search,
+  the optional Tor network).
+context:
+  scaffold_script: checkout.sh
