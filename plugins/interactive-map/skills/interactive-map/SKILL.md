@@ -99,3 +99,5 @@ The file needs no server. Show it with the first option your environment has:
 3. Neither: give the path and tell the user to open it in any browser.
 
 Never retype, shorten or edit the HTML into a chat artifact or code block. The file is about 340 KB because the viewer, styles and font are inlined, and it must stay byte-identical. Tell the user the file name and that it works offline in any browser.
+
+Keep the reply as long as the request: when the user asks for something quick or short, give the file, one or two sentences on what the map shows, and a short clause on what was not done (such as a skipped extra check). Put further detail in the map, not the reply.
