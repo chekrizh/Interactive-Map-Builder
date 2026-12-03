@@ -22,7 +22,7 @@ plugins/interactive-map/
     examples/                       kutt-url-shortener.json (the main example, hand layout),
                                     privatebin-pastebin.json (automatic layout),
                                     healthchecks-cron-monitor.json (automatic, steered by layout.grid),
-                                    five more real-project maps (rivet, miniflux, umami, nanogpt, lobsters),
+                                    four more real-project maps (rivet, umami, nanogpt, lobsters),
                                     fastapi-service.json (the smallest complete map; the dev map);
                                     README.md credits each project and its mapped commit
     scripts/render.py               map JSON -> HTML; fills defaults and names from the library

@@ -9,7 +9,7 @@ Versions follow `plugins/interactive-map/.claude-plugin/plugin.json`. Each versi
 - The checker instructions (`verify.md`) say how to check a close-up's subtitle and caption, which `claims.py` already lists as claims.
 - `preview.py` reports an error the page throws before the viewer starts as a `page error:` line with status 1. Before, it printed only a timeout (Node) or a traceback (Python) and lost the error.
 - The extra-check log names the `path:line` that backs each correction, and the reply to the user stays as short as the user asked for.
-- The Miniflux example corrects four claims that a fresh check against the code found wrong: duplicate and category checks run before parsing, the Google Reader handler (not the database) builds the items, POST requests carry the token in the form field `T`, and an unreadable feed body is not saved on the feed.
+- The Miniflux example is removed. A fresh check against the code found four claims in it wrong.
 - Plugin eval cases in `plugins/interactive-map/evals/` for `claude plugin eval`: a full map with the extra check, a quick map without it, and a short question that must not start a map.
 
 ## 0.7.8 — 2026-12-03
